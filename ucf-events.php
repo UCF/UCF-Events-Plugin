@@ -23,6 +23,20 @@ require_once 'includes/ucf-events-widget.php';
 require_once 'layouts/ucf-events-classic.php';
 require_once 'layouts/ucf-events-modern.php';
 
+/**
+ * Blocks from ucf-react-component-library, written into blocks/ by its release workflow.
+ * Skipped where WordPress or PHP is too old for them. If the standalone ucf-events
+ * blocks plugin is also active, ucf_components_claim() in blocks/ucf-events.php runs
+ * only one copy and tells admins about the other.
+ */
+if (
+	file_exists( __DIR__ . '/blocks/ucf-events.php' )
+	&& version_compare( PHP_VERSION, '8.1', '>=' )
+	&& version_compare( get_bloginfo( 'version' ), '6.6', '>=' )
+) {
+	require_once __DIR__ . '/blocks/ucf-events.php';
+}
+
 
 /**
  * Activation/deactivation hooks
